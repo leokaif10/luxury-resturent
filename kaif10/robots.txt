@@ -1,0 +1,22 @@
+# Robots.txt for Le Méridien Restaurant
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+Sitemap: https://lemeridien.com/sitemap.xml
+
+# Crawl delay for bots
+Crawl-delay: 5
+
+# Googlebot specific
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+Crawl-delay: 2
+
+# Bingbot specific
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Crawl-delay: 2

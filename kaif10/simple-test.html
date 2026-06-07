@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Le Méridien - Simple Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #0A0A0A;
+            color: #FFFFFF;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background: rgba(10,10,10,0.95);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #C5A059;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #C5A059;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #0A0A0A 0%, #1a1a1a 100%);
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero .gold {
+            color: #C5A059;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            background: #C5A059;
+            color: #0A0A0A;
+            border: none;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        
+        .section {
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+        }
+        
+        .menu-card {
+            background: #141414;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(197,160,89,0.2);
+        }
+        
+        .footer {
+            background: #050505;
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(197,160,89,0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .nav-menu {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">✦ Le Méridien</div>
+            <ul class="nav-menu">
+                <li><a href="#">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#reservation">Reservation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div>
+            <h1>Culinary <span class="gold">Excellence</span></h1>
+            <p>Experience luxury dining at its finest</p>
+            <button class="btn" onclick="alert('Welcome to Le Méridien!')">Explore Menu</button>
+        </div>
+    </section>
+
+    <section id="menu" class="section">
+        <h2>Our <span class="gold">Menu</span></h2>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <h3>Truffle Risotto</h3>
+                <p>$28</p>
+                <button class="btn" style="margin-top:0.5rem;padding:0.5rem 1rem;">Add to Cart</button>
+            </div>
+            <div class="menu-card">
+                <h3>Wagyu Beef</h3>
+                <p>$89</p>
+                <button class="btn" style="margin-top:0.5rem;padding:0.5rem 1rem;">Add to Cart</button>
+            </div>
+            <div class="menu-card">
+                <h3>Chocolate Soufflé</h3>
+                <p>$18</p>
+                <button class="btn" style="margin-top:0.5rem;padding:0.5rem 1rem;">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="reservation" class="section" style="background:#141414;">
+        <h2>Make a <span class="gold">Reservation</span></h2>
+        <form style="max-width:500px;margin:2rem auto;text-align:left;">
+            <input type="text" placeholder="Your Name" style="width:100%;padding:0.8rem;margin-bottom:1rem;background:#0A0A0A;border:1px solid #C5A059;color:white;">
+            <input type="email" placeholder="Your Email" style="width:100%;padding:0.8rem;margin-bottom:1rem;background:#0A0A0A;border:1px solid #C5A059;color:white;">
+            <input type="date" style="width:100%;padding:0.8rem;margin-bottom:1rem;background:#0A0A0A;border:1px solid #C5A059;color:white;">
+            <button type="button" class="btn" onclick="alert('Reservation request sent!')">Reserve Now</button>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2024 Le Méridien. All rights reserved.</p>
+    </footer>
+
+    <script>
+        console.log('Website working perfectly!');
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if(this.textContent !== 'Explore Menu' && this.textContent !== 'Reserve Now') {
+                    alert('Item added to cart!');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

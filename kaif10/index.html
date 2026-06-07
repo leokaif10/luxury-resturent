@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <!-- Add to <head> section -->
+
+<!-- SEO Meta Tags -->
+<meta name="description" content="Experience culinary excellence at Le Méridien - A symphony of luxury dining with Michelin-starred cuisine, premium service, and unforgettable ambiance.">
+<meta name="keywords" content="luxury restaurant, fine dining, Michelin star, gourmet food, wine cellar, private dining">
+<meta name="author" content="Le Méridien">
+<meta name="robots" content="index, follow">
+<meta name="googlebot" content="index, follow">
+<meta name="language" content="English">
+
+<!-- Open Graph for Social Media -->
+<meta property="og:title" content="Le Méridien - Luxury Dining Experience">
+<meta property="og:description" content="Experience culinary excellence at Le Méridien">
+<meta property="og:image" content="https://lemeridien.com/assets/images/og-image.jpg">
+<meta property="og:url" content="https://lemeridien.com">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Le Méridien">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Le Méridien - Luxury Dining">
+<meta name="twitter:description" content="Experience culinary excellence">
+<meta name="twitter:image" content="https://lemeridien.com/assets/images/twitter-image.jpg">
+
+<!-- PWA Support -->
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Le Méridien">
+<link rel="apple-touch-icon" href="/assets/icons/icon-192x192.png">
+
+<!-- Preload Critical Assets -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" as="style">
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" as="style">
+
+<!-- DNS Prefetch -->
+<link rel="dns-prefetch" href="https://fonts.googleapis.com">
+<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+<link rel="dns-prefetch" href="https://images.unsplash.com">
+
+<!-- Canonical URL -->
+<link rel="canonical" href="https://lemeridien.com/">
+
+<!-- Service Worker Registration -->
+<script>
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+            .then(reg => console.log('SW registered:', reg))
+            .catch(err => console.log('SW error:', err));
+    });
+}
+</script>
+
+<!-- Custom Cursor Styles (add to existing CSS) -->
+<style>
+    /* Custom Cursor - Only on desktop */
+    @media (min-width: 1024px) {
+        body {
+            cursor: none;
+        }
+        
+        .custom-cursor {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: var(--color-gold-primary);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.2s ease;
+            transform: translate(-50%, -50%);
+        }
+        
+        .custom-cursor-follower {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--color-gold-primary);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            transform: translate(-50%, -50%);
+        }
+        
+        a:hover ~ .custom-cursor,
+        button:hover ~ .custom-cursor,
+        .menu-card:hover ~ .custom-cursor {
+            transform: translate(-50%, -50%) scale(1.5);
+            background: var(--color-gold-light);
+        }
+        
+        a:hover ~ .custom-cursor-follower,
+        button:hover ~ .custom-cursor-follower,
+        .menu-card:hover ~ .custom-cursor-follower {
+            transform: translate(-50%, -50%) scale(1.5);
+            border-color: var(--color-gold-light);
+            background: rgba(197,160,89,0.1);
+        }
+    }
+    
+    /* Reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Experience culinary excellence at Le Méridien - A symphony of luxury dining">
+    <meta name="theme-color" content="#0A0A0A">
+<meta name="mobile-web-app-capable" content="yes">   <!-- add this line -->
+    <title>Le Méridien | Luxury Dining Experience</title>
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <!-- Google Fonts - Cinematic Typography -->
+   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" as="style" onload="this.rel='stylesheet'">
+    
+    <!-- Font Awesome 6 (Free CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- GSAP Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <!-- Luxury Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <span class="loading-logo-icon">✦</span>
+                <span class="loading-logo-text">Le Méridien</span>
+            </div>
+            <div class="loading-bar-container">
+                <div class="loading-bar"></div>
+            </div>
+            <p class="loading-text">Culinary Excellence</p>
+        </div>
+    </div>
+
+    <!-- Premium Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">✦</span>
+                <span class="logo-text">Le Méridien</span>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false">
+                <span class="hamburger"></span>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu" role="navigation">
+    <li class="nav-item"><a href="#home" class="nav-link active">Home</a></li>
+    <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+    <li class="nav-item"><a href="#menu-system" class="nav-link">Menu</a></li>
+    <li class="nav-item"><a href="#gallery" class="nav-link">Gallery</a></li>
+    <li class="nav-item"><a href="#reservation-system" class="nav-link">Reservations</a></li>
+    <!-- Auth buttons - visible when logged out -->
+    <li class="nav-item auth-logged-out"><button class="nav-link btn-auth" data-modal="login">Login</button></li>
+    <li class="nav-item auth-logged-out"><button class="nav-link btn-auth" data-modal="signup">Sign Up</button></li>
+    <!-- User menu - visible when logged in -->
+    <li class="nav-item auth-logged-in" style="display: none;">
+        <div class="user-menu-trigger">
+            <span id="userMenuName">John</span>
+            <i class="fas fa-chevron-down"></i>
+            <div class="user-dropdown">
+                <a href="#" id="profileLink">My Profile</a>
+                <a href="#" id="logoutDropdownBtn">Sign Out</a>
+            </div>
+        </div>
+    </li>
+</ul>
+        </div>
+    </nav>
+
+    <!-- Cinematic Hero Section with Video/Image Support -->
+    <section class="hero" id="home">
+        <div class="hero-bg-media">
+            <picture>
+                <source srcset="assets/images/hero-bg-mobile.jpg" media="(max-width: 768px)">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&h=1080&fit=crop" alt="Luxury dining experience" class="hero-bg-image" loading="eager" fetchpriority="high">
+            </picture>
+            <video class="hero-bg-video" autoplay muted loop playsinline disablePictureInPicture>
+                <source src="assets/video/hero-bg.mp4" type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-gold-accent"></div>
+            <span class="hero-pretitle" data-scroll-reveal="fade-up">Est. 2024</span>
+            <h1 class="hero-title" data-scroll-reveal="fade-up" data-delay="200">
+                Culinary<br>
+                <span class="hero-title-gold">Excellence</span>
+            </h1>
+            <div class="hero-divider" data-scroll-reveal="fade-up" data-delay="400">
+                <span class="divider-line"></span>
+                <i class="fas fa-star-of-life"></i>
+                <span class="divider-line"></span>
+            </div>
+            <p class="hero-description" data-scroll-reveal="fade-up" data-delay="600">
+                Embark on a gastronomic journey where tradition meets innovation,<br>
+                crafted by world-renowned chefs.
+            </p>
+            <div class="hero-buttons" data-scroll-reveal="fade-up" data-delay="800">
+                <button class="btn-primary" aria-label="Experience the art of dining">Experience the Art</button>
+                <button class="btn-secondary" aria-label="View our menu">View Menu</button>
+            </div>
+        </div>
+        
+        <div class="hero-scroll-indicator">
+            <span class="scroll-text">Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+        
+        <button class="video-control-btn" id="videoControlBtn" aria-label="Toggle background video">
+            <i class="fas fa-pause"></i>
+        </button>
+    </section>
+
+
+    <!-- About Section -->
+    <section id="about" class="about-section section-padding">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content" data-scroll-reveal="fade-right">
+                    <span class="section-pretitle">Our Story</span>
+                    <h2 class="section-title">Culinary <span class="gold-text">Heritage</span></h2>
+                    <div class="section-divider">
+                        <span class="divider-line"></span>
+                        <i class="fas fa-star-of-life"></i>
+                        <span class="divider-line"></span>
+                    </div>
+                    <p class="about-text">Founded in 2024, Le Méridien represents the pinnacle of gastronomic excellence. Our philosophy combines traditional French techniques with innovative modern approaches, creating an unforgettable dining experience.</p>
+                    <p class="about-text">Each dish tells a story of passion, precision, and artistry. We source only the finest ingredients from sustainable producers, ensuring every plate meets our exacting standards.</p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-number" data-count="15">0</span>
+                            <span class="stat-label">Years of Excellence</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" data-count="28">0</span>
+                            <span class="stat-label">Awards Won</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" data-count="10000">0</span>
+                            <span class="stat-label">Happy Guests</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image" data-scroll-reveal="fade-left">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&h=400&fit=crop" alt="Restaurant interior" loading="lazy">
+                    <div class="about-image-overlay"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu System Section -->
+    <section id="menu-system" class="menu-section section-padding">
+        <div class="container">
+            <div class="section-header" data-scroll-reveal="fade-up">
+                <span class="section-pretitle">Gastronomy</span>
+                <h2 class="section-title">Our <span class="gold-text">Menu</span></h2>
+                <div class="section-divider">
+                    <span class="divider-line"></span>
+                    <i class="fas fa-star-of-life"></i>
+                    <span class="divider-line"></span>
+                </div>
+            </div>
+            
+            <div class="menu-controls" data-scroll-reveal="fade-up">
+                <div class="menu-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="menuSearch" placeholder="Search dishes..." aria-label="Search menu">
+                </div>
+                
+                <div class="menu-filters">
+                    <button class="filter-btn active" data-category="all">All</button>
+                    <button class="filter-btn" data-category="appetizers">Appetizers</button>
+                    <button class="filter-btn" data-category="mains">Main Courses</button>
+                    <button class="filter-btn" data-category="desserts">Desserts</button>
+                    <button class="filter-btn" data-category="wine">Wine</button>
+                </div>
+                
+                <div class="menu-sort">
+                    <label for="sortBy">Sort by:</label>
+                    <select id="sortBy">
+                        <option value="default">Default</option>
+                        <option value="name-asc">Name A-Z</option>
+                        <option value="name-desc">Name Z-A</option>
+                        <option value="price-asc">Price Low-High</option>
+                        <option value="price-desc">Price High-Low</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="menu-grid" id="menuGrid"></div>
+        </div>
+    </section>
+
+    <!-- Modal Popup for Menu Items -->
+    <div id="menuModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalImage" src="" alt="">
+                </div>
+                <div class="modal-info">
+                    <h3 id="modalTitle"></h3>
+                    <p id="modalCategory" class="modal-category"></p>
+                    <p id="modalDescription" class="modal-description"></p>
+                    <div class="modal-price">
+                        <span id="modalPrice"></span>
+                        <button class="btn-primary modal-order">Reserve This Dish</button>
+                    </div>
+                    <div class="modal-details">
+                        <h4>Dietary Information</h4>
+                        <p id="modalDietary"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section section-padding">
+        <div class="container">
+            <div class="section-header" data-scroll-reveal="fade-up">
+                <span class="section-pretitle">Visual Journey</span>
+                <h2 class="section-title">Our <span class="gold-text">Gallery</span></h2>
+                <div class="section-divider">
+                    <span class="divider-line"></span>
+                    <i class="fas fa-star-of-life"></i>
+                    <span class="divider-line"></span>
+                </div>
+            </div>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+    </section>
+
+    <!-- Reservation System Section -->
+    <section id="reservation-system" class="reservation-section section-padding">
+        <div class="container">
+            <div class="section-header" data-scroll-reveal="fade-up">
+                <span class="section-pretitle">Secure Your Table</span>
+                <h2 class="section-title">Make a <span class="gold-text">Reservation</span></h2>
+                <div class="section-divider">
+                    <span class="divider-line"></span>
+                    <i class="fas fa-star-of-life"></i>
+                    <span class="divider-line"></span>
+                </div>
+            </div>
+            
+            <div class="reservation-wrapper">
+                <div class="reservation-form-container" data-scroll-reveal="fade-right">
+                    <h3>Reservation Details</h3>
+                    <form id="reservationForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="resName">Full Name *</label>
+                                <input type="text" id="resName" required placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="resEmail">Email Address *</label>
+                                <input type="email" id="resEmail" required placeholder="john@example.com">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="resPhone">Phone Number *</label>
+                                <input type="tel" id="resPhone" required placeholder="+1234567890">
+                            </div>
+                            <div class="form-group">
+                                <label for="guestCount">Number of Guests *</label>
+                                <select id="guestCount" required>
+                                    <option value="">Select guests</option>
+                                    <option value="1">1 Guest</option>
+                                    <option value="2">2 Guests</option>
+                                    <option value="3">3 Guests</option>
+                                    <option value="4">4 Guests</option>
+                                    <option value="5">5 Guests</option>
+                                    <option value="6">6 Guests</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="resDate">Date *</label>
+                                <input type="date" id="resDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="resTime">Time *</label>
+                                <select id="resTime" required>
+                                    <option value="">Select time</option>
+                                    <option value="17:00">5:00 PM</option>
+                                    <option value="18:00">6:00 PM</option>
+                                    <option value="19:00">7:00 PM</option>
+                                    <option value="20:00">8:00 PM</option>
+                                    <option value="21:00">9:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="tablePreference">Table Preference</label>
+                            <select id="tablePreference">
+                                <option value="any">Any Available</option>
+                                <option value="window">Window View</option>
+                                <option value="private">Private Room</option>
+                            </select>
+                        </div>
+                        <div id="availabilityChecker" class="availability-checker">
+                            <button type="button" id="checkAvailabilityBtn" class="btn-secondary">Check Availability</button>
+                            <div id="availabilityMessage" class="availability-message"></div>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width:100%;margin-top:1rem;">Confirm Reservation</button>
+                    </form>
+                </div>
+                
+                <div class="reservation-info" data-scroll-reveal="fade-left">
+                    <div class="info-card">
+                        <i class="fas fa-clock"></i>
+                        <h4>Opening Hours</h4>
+                        <p>Monday - Thursday: 6:00 PM - 11:00 PM</p>
+                        <p>Friday - Saturday: 6:00 PM - 12:00 AM</p>
+                        <p>Sunday: Closed</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-phone-alt"></i>
+                        <h4>Call to Reserve</h4>
+                        <p>+1 (555) 123-4567</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="modal confirmation-modal">
+        <div class="modal-content confirmation-content">
+            <span class="modal-close confirmation-close">&times;</span>
+            <div class="confirmation-container">
+                <div class="confirmation-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Reservation Confirmed!</h2>
+                <div class="confirmation-details" id="confirmationDetails"></div>
+                <button class="btn-primary" id="closeConfirmationBtn">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cancel Reservation Modal -->
+    <div id="cancelModal" class="modal cancel-modal">
+        <div class="modal-content cancel-content">
+            <h3>Cancel Reservation</h3>
+            <p>Are you sure you want to cancel this reservation?</p>
+            <div class="cancel-actions">
+                <button class="btn-secondary" id="cancelNoBtn">No, Keep It</button>
+                <button class="btn-primary" id="cancelYesBtn">Yes, Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Premium Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="footer-logo-icon">✦</span>
+                        <span class="footer-logo-text">Le Méridien</span>
+                    </div>
+                    <p class="footer-tagline">Where every meal becomes a masterpiece.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="TripAdvisor"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Discover</h4>
+                        <ul>
+                            <li><a href="#">Our Story</a></li>
+                            <li><a href="#">Chef's Table</a></li>
+                            <li><a href="#">Private Events</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Information</h4>
+                        <ul>
+                            <li><a href="#">Reservations</a></li>
+                            <li><a href="#">Gift Cards</a></li>
+                            <li><a href="#">Careers</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Hours</h4>
+                        <ul class="hours-list">
+                            <li><span>Mon - Thu:</span> 6:00 PM - 11:00 PM</li>
+                            <li><span>Fri - Sat:</span> 6:00 PM - 12:00 AM</li>
+                            <li><span>Sunday:</span> Closed</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-newsletter">
+                    <p>Join our exclusive circle for culinary inspirations</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Email address" aria-label="Email for newsletter">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+                <div class="footer-copyright">
+                    <p>&copy; 2024 Le Méridien. All rights reserved.</p>
+                    <div class="footer-legal">
+                        <a href="#">Privacy Policy</a>
+                        <span>|</span>
+                        <a href="#">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="js/main.js"></script>
+<!-- ========== PHASE 5: AUTHENTICATION SYSTEM ========== -->
+
+<!-- Login Modal -->
+<div id="loginModal" class="modal auth-modal">
+    <div class="modal-content auth-content">
+        <span class="modal-close auth-close" data-modal="login">&times;</span>
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="auth-logo">✦</div>
+                <h2>Welcome Back</h2>
+                <p>Sign in to your account</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" name="loginEmail" required placeholder="john@example.com">
+                    <span class="error-message" id="loginEmailError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="loginPassword" required placeholder="••••••••">
+                    <span class="error-message" id="loginPasswordError"></span>
+                    <button type="button" class="toggle-password" data-target="loginPassword">
+                        <i class="far fa-eye"></i>
+                    </button>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe"> Remember me
+                    </label>
+                    <button type="button" class="forgot-password-link" data-modal="forgot">Forgot Password?</button>
+                </div>
+                <button type="submit" class="btn-primary auth-submit">Sign In</button>
+            </form>
+            <div class="auth-footer">
+                <p>Don't have an account? <button type="button" class="auth-switch" data-modal="signup">Sign Up</button></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Signup Modal -->
+<div id="signupModal" class="modal auth-modal">
+    <div class="modal-content auth-content">
+        <span class="modal-close auth-close" data-modal="signup">&times;</span>
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="auth-logo">✦</div>
+                <h2>Create Account</h2>
+                <p>Join Le Méridien family</p>
+            </div>
+            <form id="signupForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="signupFirstName">First Name</label>
+                        <input type="text" id="signupFirstName" required placeholder="John">
+                        <span class="error-message" id="firstNameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupLastName">Last Name</label>
+                        <input type="text" id="signupLastName" required placeholder="Doe">
+                        <span class="error-message" id="lastNameError"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" required placeholder="john@example.com">
+                    <span class="error-message" id="signupEmailError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="signupPhone">Phone Number</label>
+                    <input type="tel" id="signupPhone" required placeholder="+1234567890">
+                    <span class="error-message" id="phoneError"></span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" required placeholder="••••••••">
+                        <button type="button" class="toggle-password" data-target="signupPassword">
+                            <i class="far fa-eye"></i>
+                        </button>
+                        <span class="error-message" id="signupPasswordError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupConfirmPassword">Confirm Password</label>
+                        <input type="password" id="signupConfirmPassword" required placeholder="••••••••">
+                        <button type="button" class="toggle-password" data-target="signupConfirmPassword">
+                            <i class="far fa-eye"></i>
+                        </button>
+                        <span class="error-message" id="confirmPasswordError"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="termsCheckbox" required>
+                        I agree to the <a href="#" class="terms-link">Terms of Service</a> and <a href="#" class="privacy-link">Privacy Policy</a>
+                    </label>
+                </div>
+                <button type="submit" class="btn-primary auth-submit">Create Account</button>
+            </form>
+            <div class="auth-footer">
+                <p>Already have an account? <button type="button" class="auth-switch" data-modal="login">Sign In</button></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Forgot Password Modal -->
+<div id="forgotModal" class="modal auth-modal">
+    <div class="modal-content auth-content">
+        <span class="modal-close auth-close" data-modal="forgot">&times;</span>
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="auth-logo">✦</div>
+                <h2>Forgot Password?</h2>
+                <p>Enter your email to reset password</p>
+            </div>
+            <form id="forgotForm">
+                <div class="form-group">
+                    <label for="forgotEmail">Email Address</label>
+                    <input type="email" id="forgotEmail" required placeholder="john@example.com">
+                    <span class="error-message" id="forgotEmailError"></span>
+                </div>
+                <button type="submit" class="btn-primary auth-submit">Send Reset Link</button>
+            </form>
+            <div class="auth-footer">
+                <p>Remember password? <button type="button" class="auth-switch" data-modal="login">Back to Login</button></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reset Password Modal -->
+<div id="resetModal" class="modal auth-modal">
+    <div class="modal-content auth-content">
+        <span class="modal-close auth-close" data-modal="reset">&times;</span>
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="auth-logo">✦</div>
+                <h2>Reset Password</h2>
+                <p>Create a new password</p>
+            </div>
+            <form id="resetForm">
+                <div class="form-group">
+                    <label for="resetPassword">New Password</label>
+                    <input type="password" id="resetPassword" required placeholder="••••••••">
+                    <button type="button" class="toggle-password" data-target="resetPassword">
+                        <i class="far fa-eye"></i>
+                    </button>
+                    <span class="error-message" id="resetPasswordError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="resetConfirmPassword">Confirm New Password</label>
+                    <input type="password" id="resetConfirmPassword" required placeholder="••••••••">
+                    <button type="button" class="toggle-password" data-target="resetConfirmPassword">
+                        <i class="far fa-eye"></i>
+                    </button>
+                    <span class="error-message" id="resetConfirmError"></span>
+                </div>
+                <button type="submit" class="btn-primary auth-submit">Reset Password</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Email Verification Modal -->
+<div id="verifyModal" class="modal auth-modal">
+    <div class="modal-content auth-content">
+        <span class="modal-close auth-close" data-modal="verify">&times;</span>
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="auth-logo">✦</div>
+                <h2>Verify Your Email</h2>
+                <p>We've sent a verification code to your email</p>
+            </div>
+            <form id="verifyForm">
+                <div class="form-group">
+                    <label for="verifyCode">Verification Code</label>
+                    <input type="text" id="verifyCode" required placeholder="Enter 6-digit code" maxlength="6">
+                    <span class="error-message" id="verifyCodeError"></span>
+                </div>
+                <button type="submit" class="btn-primary auth-submit">Verify Email</button>
+            </form>
+            <div class="auth-footer">
+                <p>Didn't receive code? <button type="button" id="resendCodeBtn" class="resend-link">Resend Code</button></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- User Dashboard Section - Replace existing profile section -->
+<section id="userDashboard" class="dashboard-section section-padding" style="display: none;">
+    <div class="container">
+        <div class="dashboard-container">
+            <!-- Sidebar -->
+            <aside class="dashboard-sidebar">
+                <div class="user-info-card">
+                    <div class="user-avatar-large" id="dashboardAvatar">
+                        <div class="avatar-initials-large" id="dashboardInitials">JD</div>
+                        <button id="changeAvatarBtn" class="change-avatar-btn">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                    <h3 id="dashboardUserName">John Doe</h3>
+                    <p id="dashboardUserEmail">john@example.com</p>
+                    <p id="dashboardUserPhone">+1234567890</p>
+                    <div class="user-join-date">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span id="userJoinDate">Member since 2024</span>
+                    </div>
+                </div>
+                
+                <nav class="dashboard-nav">
+                    <button class="dashboard-nav-item active" data-dashboard-tab="overview">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Overview</span>
+                    </button>
+                    <button class="dashboard-nav-item" data-dashboard-tab="profile">
+                        <i class="fas fa-user"></i>
+                        <span>Profile Settings</span>
+                    </button>
+                    <button class="dashboard-nav-item" data-dashboard-tab="orders">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Order History</span>
+                        <span class="nav-badge" id="ordersBadge">0</span>
+                    </button>
+                    <button class="dashboard-nav-item" data-dashboard-tab="reservations">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Reservations</span>
+                        <span class="nav-badge" id="reservationsBadge">0</span>
+                    </button>
+                    <button class="dashboard-nav-item" data-dashboard-tab="wishlist">
+                        <i class="fas fa-heart"></i>
+                        <span>Wishlist</span>
+                        <span class="nav-badge" id="wishlistBadge">0</span>
+                    </button>
+                    <button class="dashboard-nav-item" data-dashboard-tab="security">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Security</span>
+                    </button>
+                    <button class="dashboard-nav-item logout-nav" id="dashboardLogoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Sign Out</span>
+                    </button>
+                </nav>
+            </aside>
+            
+            <!-- Main Content -->
+            <main class="dashboard-main">
+                <!-- Overview Tab -->
+                <div class="dashboard-tab-content active" id="overviewTab">
+                    <div class="dashboard-header">
+                        <h2>Welcome back, <span id="welcomeName">User</span>!</h2>
+                        <p>Here's what's happening with your account today.</p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Total Orders</h4>
+                                <span class="stat-number" id="totalOrdersCount">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Total Reservations</h4>
+                                <span class="stat-number" id="totalReservationsCount">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Wishlist Items</h4>
+                                <span class="stat-number" id="wishlistCount">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Member Since</h4>
+                                <span class="stat-number" id="memberSince">2024</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-activity">
+                        <div class="section-title-small">
+                            <h3>Recent Orders</h3>
+                            <button class="view-all-btn" data-dashboard-tab="orders">View All</button>
+                        </div>
+                        <div id="recentOrdersContainer" class="recent-orders-list">
+                            <p class="no-data">No recent orders</p>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-activity">
+                        <div class="section-title-small">
+                            <h3>Upcoming Reservations</h3>
+                            <button class="view-all-btn" data-dashboard-tab="reservations">View All</button>
+                        </div>
+                        <div id="upcomingReservationsContainer" class="upcoming-list">
+                            <p class="no-data">No upcoming reservations</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Profile Settings Tab -->
+                <div class="dashboard-tab-content" id="profileTab">
+                    <div class="dashboard-header">
+                        <h2>Profile Settings</h2>
+                        <p>Manage your personal information</p>
+                    </div>
+                    
+                    <form id="dashboardProfileForm" class="dashboard-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dashboardFirstName">First Name</label>
+                                <input type="text" id="dashboardFirstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="dashboardLastName">Last Name</label>
+                                <input type="text" id="dashboardLastName" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="dashboardEmail">Email Address</label>
+                            <input type="email" id="dashboardEmail" disabled>
+                            <small>Email cannot be changed</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="dashboardPhone">Phone Number</label>
+                            <input type="tel" id="dashboardPhone" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Save Changes</button>
+                            <button type="button" class="btn-secondary" id="cancelProfileBtn">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Order History Tab -->
+                <div class="dashboard-tab-content" id="ordersTab">
+                    <div class="dashboard-header">
+                        <h2>Order History</h2>
+                        <p>View all your past orders</p>
+                    </div>
+                    
+                    <div class="filter-bar">
+                        <input type="text" id="orderSearchInput" placeholder="Search orders..." class="search-input">
+                        <select id="orderStatusFilter" class="filter-select">
+                            <option value="all">All Orders</option>
+                            <option value="completed">Completed</option>
+                            <option value="pending">Pending</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    
+                    <div id="fullOrdersContainer" class="orders-list-container">
+                        <p class="no-data">No orders found</p>
+                    </div>
+                </div>
+                
+                <!-- Reservations Tab -->
+                <div class="dashboard-tab-content" id="reservationsTab">
+                    <div class="dashboard-header">
+                        <h2>My Reservations</h2>
+                        <p>Manage your table bookings</p>
+                        <button class="btn-primary new-reservation-btn" id="newReservationBtn">+ New Reservation</button>
+                    </div>
+                    
+                    <div class="filter-bar">
+                        <input type="text" id="reservationSearchInput" placeholder="Search reservations..." class="search-input">
+                        <select id="reservationStatusFilter" class="filter-select">
+                            <option value="all">All Reservations</option>
+                            <option value="upcoming">Upcoming</option>
+                            <option value="past">Past</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    
+                    <div id="fullReservationsContainer" class="reservations-list-container">
+                        <p class="no-data">No reservations found</p>
+                    </div>
+                </div>
+                
+                <!-- Wishlist Tab -->
+                <div class="dashboard-tab-content" id="wishlistTab">
+                    <div class="dashboard-header">
+                        <h2>My Wishlist</h2>
+                        <p>Your favorite dishes</p>
+                    </div>
+                    
+                    <div class="wishlist-grid-container" id="dashboardWishlistContainer">
+                        <p class="no-data">Your wishlist is empty</p>
+                    </div>
+                </div>
+                
+                <!-- Security Tab -->
+                <div class="dashboard-tab-content" id="securityTab">
+                    <div class="dashboard-header">
+                        <h2>Security Settings</h2>
+                        <p>Manage your password and security preferences</p>
+                    </div>
+                    
+                    <form id="dashboardSecurityForm" class="dashboard-form">
+                        <div class="form-group">
+                            <label for="dashboardCurrentPassword">Current Password</label>
+                            <input type="password" id="dashboardCurrentPassword" required>
+                            <button type="button" class="toggle-password" data-target="dashboardCurrentPassword">
+                                <i class="far fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="form-group">
+                            <label for="dashboardNewPassword">New Password</label>
+                            <input type="password" id="dashboardNewPassword" required>
+                            <button type="button" class="toggle-password" data-target="dashboardNewPassword">
+                                <i class="far fa-eye"></i>
+                            </button>
+                            <small>Minimum 8 characters</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="dashboardConfirmPassword">Confirm New Password</label>
+                            <input type="password" id="dashboardConfirmPassword" required>
+                            <button type="button" class="toggle-password" data-target="dashboardConfirmPassword">
+                                <i class="far fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Update Password</button>
+                        </div>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+</section>
+
+<!-- Order Details Modal -->
+<div id="orderDetailsModal" class="modal order-modal">
+    <div class="modal-content order-modal-content">
+        <span class="modal-close order-modal-close">&times;</span>
+        <div class="order-details-container" id="orderDetailsContainer">
+            <!-- Order details injected here -->
+        </div>
+    </div>
+</div>
+
+<!-- Reservation Details Modal -->
+<div id="reservationDetailsModal" class="modal reservation-modal">
+    <div class="modal-content reservation-modal-content">
+        <span class="modal-close reservation-modal-close">&times;</span>
+        <div class="reservation-details-container" id="reservationDetailsContainer">
+            <!-- Reservation details injected here -->
+        </div>
+    </div>
+</div>
+
+<!-- Navbar Auth Buttons Update - Add before closing </ul> -->
+<!-- Add this inside your .nav-menu in the navbar -->
+<!-- Find your nav-menu and add these two items before the closing </ul> -->
+
+<!-- Auth Toast Container -->
+<div id="authToast" class="auth-toast" style="display: none;"></div>
+
+
+<!-- ========== PHASE 7: ADMIN DASHBOARD ========== -->
+
+<!-- Admin Login Modal -->
+<div id="adminLoginModal" class="modal auth-modal">
+    <div class="modal-content auth-content">
+        <span class="modal-close admin-login-close">&times;</span>
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="auth-logo">👑</div>
+                <h2>Admin Access</h2>
+                <p>Enter admin credentials</p>
+            </div>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="adminEmail">Admin Email</label>
+                    <input type="email" id="adminEmail" required placeholder="admin@lemeridien.com">
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Admin Password</label>
+                    <input type="password" id="adminPassword" required placeholder="••••••••">
+                    <button type="button" class="toggle-password" data-target="adminPassword">
+                        <i class="far fa-eye"></i>
+                    </button>
+                </div>
+                <button type="submit" class="btn-primary auth-submit">Admin Login</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Dashboard Panel -->
+<div id="adminPanel" class="admin-panel" style="display: none;">
+    <!-- Admin Header -->
+    <div class="admin-header">
+        <div class="admin-header-content">
+            <div class="admin-logo">
+                <span>👑</span>
+                <span>Admin Dashboard</span>
+            </div>
+            <div class="admin-user">
+                <span id="adminName">Admin User</span>
+                <button id="adminLogoutBtn" class="admin-logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="admin-container">
+        <!-- Admin Sidebar -->
+        <aside class="admin-sidebar">
+            <nav class="admin-nav">
+                <button class="admin-nav-item active" data-admin-tab="overview">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Overview</span>
+                </button>
+                <button class="admin-nav-item" data-admin-tab="menu">
+                    <i class="fas fa-utensils"></i>
+                    <span>Menu Management</span>
+                </button>
+                <button class="admin-nav-item" data-admin-tab="reservations">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Reservations</span>
+                </button>
+                <button class="admin-nav-item" data-admin-tab="customers">
+                    <i class="fas fa-users"></i>
+                    <span>Customers</span>
+                </button>
+                <button class="admin-nav-item" data-admin-tab="orders">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Orders</span>
+                </button>
+                <button class="admin-nav-item" data-admin-tab="analytics">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </button>
+            </nav>
+        </aside>
+        
+        <!-- Admin Main Content -->
+        <main class="admin-main">
+            <!-- Overview Tab -->
+            <div class="admin-tab-content active" id="adminOverviewTab">
+                <div class="admin-tab-header">
+                    <h2>Dashboard Overview</h2>
+                    <p>Welcome back, <span id="adminWelcomeName">Admin</span>!</p>
+                </div>
+                
+                <div class="admin-stats-grid">
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="admin-stat-info">
+                            <h4>Total Menu Items</h4>
+                            <span class="admin-stat-number" id="totalMenuItems">0</span>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="admin-stat-info">
+                            <h4>Total Reservations</h4>
+                            <span class="admin-stat-number" id="totalReservationsAdmin">0</span>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="admin-stat-info">
+                            <h4>Total Customers</h4>
+                            <span class="admin-stat-number" id="totalCustomers">0</span>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="admin-stat-info">
+                            <h4>Total Orders</h4>
+                            <span class="admin-stat-number" id="totalOrdersAdmin">0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="admin-charts-row">
+                    <div class="admin-chart-card">
+                        <h3>Recent Activity</h3>
+                        <div id="recentActivityList" class="recent-activity-list">
+                            <p class="no-data">Loading...</p>
+                        </div>
+                    </div>
+                    <div class="admin-chart-card">
+                        <h3>Quick Actions</h3>
+                        <div class="quick-actions">
+                            <button class="quick-action-btn" data-admin-tab="menu">
+                                <i class="fas fa-plus"></i> Add Menu Item
+                            </button>
+                            <button class="quick-action-btn" data-admin-tab="reservations">
+                                <i class="fas fa-calendar"></i> View Reservations
+                            </button>
+                            <button class="quick-action-btn" data-admin-tab="customers">
+                                <i class="fas fa-users"></i> Manage Customers
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Menu Management Tab -->
+            <div class="admin-tab-content" id="adminMenuTab">
+                <div class="admin-tab-header">
+                    <h2>Menu Management</h2>
+                    <button class="btn-primary" id="addMenuItemBtn">
+                        <i class="fas fa-plus"></i> Add New Item
+                    </button>
+                </div>
+                
+                <div class="admin-filters">
+                    <input type="text" id="adminMenuSearch" placeholder="Search menu items..." class="admin-search">
+                    <select id="adminMenuCategoryFilter" class="admin-filter-select">
+                        <option value="all">All Categories</option>
+                        <option value="appetizers">Appetizers</option>
+                        <option value="mains">Main Courses</option>
+                        <option value="desserts">Desserts</option>
+                        <option value="wine">Wine</option>
+                    </select>
+                </div>
+                
+                <div id="adminMenuTable" class="admin-table-container">
+                    <!-- Menu items table -->
+                </div>
+            </div>
+            
+            <!-- Reservations Management Tab -->
+            <div class="admin-tab-content" id="adminReservationsTab">
+                <div class="admin-tab-header">
+                    <h2>Reservation Management</h2>
+                </div>
+                
+                <div class="admin-filters">
+                    <input type="text" id="adminReservationSearch" placeholder="Search by name or email..." class="admin-search">
+                    <select id="adminReservationStatusFilter" class="admin-filter-select">
+                        <option value="all">All Status</option>
+                        <option value="upcoming">Upcoming</option>
+                        <option value="past">Past</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                
+                <div id="adminReservationsTable" class="admin-table-container">
+                    <!-- Reservations table -->
+                </div>
+            </div>
+            
+            <!-- Customers Management Tab -->
+            <div class="admin-tab-content" id="adminCustomersTab">
+                <div class="admin-tab-header">
+                    <h2>Customer Management</h2>
+                </div>
+                
+                <div class="admin-filters">
+                    <input type="text" id="adminCustomerSearch" placeholder="Search by name or email..." class="admin-search">
+                </div>
+                
+                <div id="adminCustomersTable" class="admin-table-container">
+                    <!-- Customers table -->
+                </div>
+            </div>
+            
+            <!-- Orders Management Tab -->
+            <div class="admin-tab-content" id="adminOrdersTab">
+                <div class="admin-tab-header">
+                    <h2>Order Management</h2>
+                </div>
+                
+                <div class="admin-filters">
+                    <input type="text" id="adminOrderSearch" placeholder="Search by order ID..." class="admin-search">
+                    <select id="adminOrderStatusFilter" class="admin-filter-select">
+                        <option value="all">All Status</option>
+                        <option value="completed">Completed</option>
+                        <option value="pending">Pending</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                
+                <div id="adminOrdersTable" class="admin-table-container">
+                    <!-- Orders table -->
+                </div>
+            </div>
+            
+            <!-- Analytics Tab -->
+            <div class="admin-tab-content" id="adminAnalyticsTab">
+                <div class="admin-tab-header">
+                    <h2>Analytics Dashboard</h2>
+                </div>
+                
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Revenue Overview</h3>
+                        <div class="revenue-stats">
+                            <div class="revenue-item">
+                                <span>Total Revenue</span>
+                                <strong id="totalRevenue">$0</strong>
+                            </div>
+                            <div class="revenue-item">
+                                <span>Average Order Value</span>
+                                <strong id="avgOrderValue">$0</strong>
+                            </div>
+                            <div class="revenue-item">
+                                <span>Total Orders</span>
+                                <strong id="analyticsTotalOrders">0</strong>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Popular Items</h3>
+                        <div id="popularItemsList" class="popular-items-list">
+                            <p class="no-data">Loading...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Reservation Trends</h3>
+                        <div class="trend-stats">
+                            <div class="trend-item">
+                                <span>Most Popular Day</span>
+                                <strong id="popularDay">Saturday</strong>
+                            </div>
+                            <div class="trend-item">
+                                <span>Most Popular Time</span>
+                                <strong id="popularTime">7:00 PM</strong>
+                            </div>
+                            <div class="trend-item">
+                                <span>Average Party Size</span>
+                                <strong id="avgPartySize">2.5</strong>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Customer Insights</h3>
+                        <div class="insight-stats">
+                            <div class="insight-item">
+                                <span>New Customers (30 days)</span>
+                                <strong id="newCustomers">0</strong>
+                            </div>
+                            <div class="insight-item">
+                                <span>Returning Customers</span>
+                                <strong id="returningCustomers">0</strong>
+                            </div>
+                            <div class="insight-item">
+                                <span>Customer Retention</span>
+                                <strong id="retentionRate">0%</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Add/Edit Menu Item Modal -->
+<div id="menuItemModal" class="modal admin-modal">
+    <div class="modal-content admin-modal-content">
+        <span class="modal-close menu-modal-close">&times;</span>
+        <div class="admin-modal-container">
+            <h3 id="menuModalTitle">Add New Menu Item</h3>
+            <form id="menuItemForm">
+                <input type="hidden" id="editItemId">
+                <div class="form-group">
+                    <label for="itemName">Item Name</label>
+                    <input type="text" id="itemName" required>
+                </div>
+                <div class="form-group">
+                    <label for="itemPrice">Price ($)</label>
+                    <input type="number" id="itemPrice" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="itemCategory">Category</label>
+                    <select id="itemCategory" required>
+                        <option value="appetizers">Appetizers</option>
+                        <option value="mains">Main Courses</option>
+                        <option value="desserts">Desserts</option>
+                        <option value="wine">Wine</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="itemDescription">Description</label>
+                    <textarea id="itemDescription" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="itemDietary">Dietary Info</label>
+                    <input type="text" id="itemDietary" placeholder="e.g., Vegetarian, Contains nuts">
+                </div>
+                <div class="form-group">
+                    <label for="itemImage">Image URL</label>
+                    <input type="text" id="itemImage" placeholder="https://images.unsplash.com/...">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Save Item</button>
+                    <button type="button" class="btn-secondary" id="cancelMenuItemBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
